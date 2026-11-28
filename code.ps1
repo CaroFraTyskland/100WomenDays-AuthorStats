@@ -14,7 +14,12 @@ function getStatsToTable ($table) {
         $lines = $lines | where {-not [string]::IsNullOrWhiteSpace($_) -and $_ -notmatch '^\s*(\{\{anker|\|\}|!)'}
 
         if (-not $lines) {continue}
-        $script:authors += transformLine -line $lines[-1]
+
+        $author = transformLine -line $lines[-1]
+        if ($author -eq "Erstellende Person") { continue }
+        if (-not $author) { continue }        
+        
+        $script:authors += $author
     }
 }
 
@@ -98,7 +103,7 @@ foreach ($statsEntry in $stats) {
 
 #Artikzelzahl bestimmen und anfügen
 $countTable1 = (($tables[2] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
-$countTable2 = (($tables[3] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
+$countTable2 = ((($tables[3] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1] -split "\|\|")[0].replace("|", "").trim()
 
 $diagram += "`n|caption = bis Artikel $($countTable1)/$($countTable2)
 `nInsgesamt: $($stats.count) Autoren
