@@ -52,6 +52,7 @@ $script:authors = @()
 #die beiden Artikel-Tabellen auswerten
 getStatsToTable -table $tables[1]
 getStatsToTable -table $tables[2]
+getStatsToTable -table $tables[3]
 
 #aus Autor*innen-Liste die Statistik berechnen (bei 'a und b' bekommen Autor*in a und b je 0.5 Punkte)
 $stats = $authors |
@@ -96,8 +97,8 @@ foreach ($statsEntry in $stats) {
 }
 
 #Artikzelzahl bestimmen und anfügen
-$countTable1 = (($tables[1] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
-$countTable2 = (($tables[2] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
+$countTable1 = (($tables[2] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
+$countTable2 = (($tables[3] -split '(?m)^\s*\|-\s*$')[-1] -split "`n")[1].replace("|", "").trim()
 
 $diagram += "`n|caption = bis Artikel $($countTable1)/$($countTable2)
 `nInsgesamt: $($stats.count) Autoren
